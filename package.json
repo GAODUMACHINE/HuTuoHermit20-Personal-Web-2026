@@ -1,0 +1,13 @@
+{
+  "name": "hutuohermit20-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "art": "node scripts/generate-art.mjs",
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "check": "node scripts/check-local.mjs",
+    "audit": "node scripts/audit-project.mjs"
+  }
+}
