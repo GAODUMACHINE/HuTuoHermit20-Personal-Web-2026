@@ -3,7 +3,18 @@ import { dirname, extname, join, resolve } from "node:path";
 
 const root = resolve(process.cwd());
 const pages = readdirSync(root).filter((file) => extname(file) === ".html");
-const required = ["assets/styles.css", "assets/site.js", "assets/favicon.svg", "robots.txt", "sitemap.xml"];
+const required = [
+  "assets/styles.css",
+  "assets/site.js",
+  "assets/cinematic.css",
+  "assets/scene3d.css",
+  "assets/scene3d.js",
+  "assets/vendor/three.module.js",
+  "assets/vendor/three.core.js",
+  "assets/favicon.svg",
+  "robots.txt",
+  "sitemap.xml"
+];
 const failures = [];
 
 for (const file of required) {

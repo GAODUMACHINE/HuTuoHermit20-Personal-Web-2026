@@ -8,8 +8,9 @@
     <title>滹沱隐士 — 学习、研究与开源</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/scene3d.css">
     <script>
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
         document.documentElement.classList.add("js-enter");
@@ -17,14 +18,14 @@
     </script>
     <style>
       :root {
-        --font-display: "Instrument Serif", Georgia, "Songti SC", "SimSun", serif;
-        --font-body: "Plus Jakarta Sans", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+        --font-display: "Noto Serif SC", "Songti SC", "SimSun", serif;
+        --font-body: "Noto Sans SC", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
         --fw-regular: 400;
         --fw-medium: 500;
-        --text-primary: #fff;
-        --text-heading: rgb(255 255 255 / 86%);
-        --text-muted: rgb(255 255 255 / 68%);
-        --text-invert: #000;
+        --text-primary: var(--scene-ink, #fff);
+        --text-heading: var(--scene-ink, #fff);
+        --text-muted: var(--scene-muted, rgb(255 255 255 / 72%));
+        --text-invert: var(--scene-base, #000);
         --u: min(calc(100vw / 1600), calc(100vh / 780), 1.6px);
         --fw: calc(1600 * var(--u));
         --hair: max(1px, 1u);
@@ -40,7 +41,7 @@
         height: 100%;
         margin: 0;
         overflow: hidden;
-        background: #1d8fb8;
+        background: var(--scene-base, #1d8fb8);
       }
 
       body {
@@ -70,20 +71,14 @@
         position: absolute;
         inset: 0;
         overflow: hidden;
-        background: #1d8fb8;
+        background: var(--scene-base, #1d8fb8);
       }
 
-      .bg video {
+      .bg .scene-canvas {
         position: absolute;
-        right: 0;
-        bottom: calc(-45 * var(--u));
-        width: calc(1668 * var(--u));
-        height: calc(1037 * var(--u));
-        min-width: 100%;
-        min-height: calc(100% + 45 * var(--u));
-        object-fit: cover;
-        object-position: right bottom;
-        filter: saturate(0.86);
+        inset: 0;
+        width: 100%;
+        height: 100%;
       }
 
       .scrim {
@@ -150,7 +145,7 @@
         top: calc(128.2 * var(--u));
         left: calc(46.6 * var(--u));
         margin: 0;
-        color: var(--text-primary);
+        color: var(--scene-accent);
         font-size: calc(15 * var(--u));
         font-weight: var(--fw-medium);
         line-height: 1;
@@ -196,7 +191,7 @@
         width: calc(157 * var(--u));
         height: calc(40.6 * var(--u));
         border-radius: calc(4.2 * var(--u));
-        background: #fff;
+        background: var(--scene-accent);
         text-decoration: none;
         transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
       }
@@ -205,7 +200,7 @@
         position: absolute;
         top: calc(13.8 * var(--u));
         left: calc(32 * var(--u));
-        color: var(--text-invert);
+        color: var(--scene-base);
         font-size: calc(15.8 * var(--u));
         font-weight: var(--fw-regular);
         line-height: 1;
@@ -214,7 +209,7 @@
       }
 
       .cta:hover {
-        background: #eef2f3;
+        background: var(--scene-ink);
         box-shadow: 0 calc(8 * var(--u)) calc(22 * var(--u)) rgb(0 0 0 / 20%); /* taste-skill-ignore shadow */
         transform: translateY(calc(-1.5 * var(--u)));
       }
@@ -463,13 +458,10 @@
           overflow: hidden;
         }
 
-        .bg video {
-          right: 0;
-          bottom: 0;
-          left: 0;
+        .bg .scene-canvas {
+          inset: 0;
           width: 100%;
-          height: 106%;
-          object-position: 80% bottom;
+          height: 100%;
         }
 
         .scrim {
@@ -702,16 +694,12 @@
   <body>
     <div class="viewport">
       <div class="bg">
-        <video
-          autoplay
-          muted
-          loop
-          playsinline
-          poster="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/693205bf-8048-456a-879e-4e0a1b85a098.webp"
-          aria-label="Painted alpine panorama: a lone hiker with a pink backpack faces a snow-capped peak above a sea of clouds"
-        >
-          <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260826_123836_11a3c5e0-713f-4bef-a8e9-7dd93bdea3b0.mp4" type="video/mp4">
-        </video>
+        <canvas
+          class="scene-canvas"
+          data-scene3d="volcano"
+          role="img"
+          aria-label="晨光照耀的翠绿火山山脊，云海在深谷中流动，徒步小径沿山脊伸向远方"
+        ></canvas>
       </div>
       <div class="scrim"></div>
 
@@ -789,10 +777,10 @@
       </footer>
     </div>
 
+    <script src="assets/scene3d.js" type="module"></script>
     <script>
       (() => {
         if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          document.querySelector(".bg video")?.pause();
           return;
         }
 

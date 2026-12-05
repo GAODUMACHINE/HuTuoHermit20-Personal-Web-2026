@@ -1,6 +1,6 @@
 # 滹沱隐士 · hutuohermit20.top
 
-个人知识站的静态优先首版。当前交付采用电影感视频首屏、Serif 展示字、玻璃页脚与响应式栏目页，覆盖首页、科学之旅、工程宪法、知识专区、开源推荐、科研日常、学术前沿、隐士文集、心潮澎湃、快捷链接、关于、隐私说明与 404 页面。
+个人知识站的静态优先首版。当前交付采用可交互的 WebGL 自然场景、思源宋体展示字、思源黑体正文、玻璃页脚与响应式栏目页，覆盖首页、科学之旅、工程宪法、知识专区、开源推荐、科研日常、学术前沿、隐士文集、心潮澎湃、快捷链接、关于、隐私说明与 404 页面。
 
 所有个人资料、文章、学习路线、工程条款和快捷链接当前均为空。页面使用明确的空状态，不使用虚构内容填充。
 
@@ -29,7 +29,7 @@ node <taste-skill-directory>/scripts/inspect.mjs http://localhost:4173/
 
 - 所有文章、学习条目、工程条款、近期记录和公开链接分组当前为空。
 - 当前没有登录后台、数据库、访问统计、评论提交、B 站抓取或 Edge 插件。
-- 首页与栏目页 Hero 按要求加载 CloudFront 视频和海报，并从 Google Fonts 加载 Instrument Serif 与 Plus Jakarta Sans；不使用第三方分析脚本。
+- 16 组自然场景由本地 Three.js 渲染，不依赖视频或远程图片；字体从 Google Fonts 加载 Noto Serif SC / Noto Sans SC，未加载时使用系统中文字体回退。
 - “关于”页的联系方式尚未设置，因此没有生成虚构邮箱。
 - 原始示意图由 `scripts/generate-art.mjs` 在本地生成，不冒充个人照片或真实作品。
 - 学术前沿的论文元数据来自 arXiv Atom API；每日巡检汇总 `cs.AI` 与 `cs.RO`，不代表版主已逐篇评价。
@@ -46,7 +46,10 @@ node <taste-skill-directory>/scripts/inspect.mjs http://localhost:4173/
 
 - `*.html`：可直接部署的多页静态站点。
 - `assets/styles.css`：基础 Tokens、亮暗主题、响应式布局与动效。
-- `assets/cinematic.css`：栏目页的视频背景、Serif 展示字和深色玻璃界面。
+- `assets/cinematic.css`：栏目页的思源宋体展示字、深色玻璃界面和场景容器。
+- `assets/scene3d.css`：3D 画布、主题色变量与文字对比层。
+- `assets/scene3d.js`：16 套自然场景的低多边形 WebGL 渲染与指针视差。
+- `assets/vendor/three.module.js`：本地固定版本 Three.js 与许可证。
 - `assets/site.js`：主题记忆、移动导航、站内搜索、arXiv 列表筛选与加载。
 - `assets/data/arxiv.json`：最近一次 arXiv 元数据快照。
 - `server.mjs`：零依赖本地静态服务器。

@@ -1,0 +1,68 @@
+:root {
+  --scene-base: #142830;
+  --scene-ink: #fffdf7;
+  --scene-muted: #dbe8ea;
+  --scene-accent: #e4c477;
+}
+
+.scene-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0.5;
+}
+
+.page-atmosphere {
+  background: var(--scene-base);
+}
+
+.page-atmosphere .scene-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.page-atmosphere::after {
+  background: rgb(4 16 24 / 18%);
+}
+
+.inner-page .nav-link[aria-current="page"] {
+  color: var(--scene-accent);
+}
+
+.inner-page .page-hero {
+  --hero-ink: var(--scene-ink);
+}
+
+.inner-page .page-hero h1 {
+  color: var(--scene-ink);
+}
+
+.inner-page .page-hero p,
+.inner-page .page-hero .article-meta {
+  color: var(--scene-muted);
+}
+
+.inner-page .page-hero .section-kicker {
+  color: var(--scene-accent);
+}
+
+.inner-page .article-progress {
+  background: var(--scene-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene-canvas {
+    animation: scene-arrive 1.4s cubic-bezier(.16, 1, .3, 1) both;
+  }
+}
+
+@keyframes scene-arrive {
+  from {
+    opacity: 0;
+    transform: scale(1.025);
+  }
+  to {
+    opacity: 0.5;
+    transform: none;
+  }
+}
