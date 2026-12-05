@@ -10,6 +10,66 @@
   width: 100%;
   height: 100%;
   opacity: 0.5;
+  background-color: var(--scene-base);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.scene-canvas[data-scene3d="volcano"] {
+  background-image: url("scenes/volcano.jpg");
+}
+
+.scene-canvas[data-scene3d="milky-way"] {
+  background-image: url("scenes/milky-way.jpg");
+}
+
+.scene-canvas[data-scene3d="golden-mountain"] {
+  background-image: url("scenes/golden-mountain.jpg");
+}
+
+.scene-canvas[data-scene3d="canyon"] {
+  background-image: url("scenes/canyon.jpg");
+}
+
+.scene-canvas[data-scene3d="cabin"] {
+  background-image: url("scenes/cabin.jpg");
+}
+
+.scene-canvas[data-scene3d="dolphins"] {
+  background-image: url("scenes/dolphins.jpg");
+}
+
+.scene-canvas[data-scene3d="star-trails"] {
+  background-image: url("scenes/star-trails.jpg");
+}
+
+.scene-canvas[data-scene3d="rocky-peak"] {
+  background-image: url("scenes/rocky-peak.jpg");
+}
+
+.scene-canvas[data-scene3d="lake-frame"] {
+  background-image: url("scenes/lake-frame.jpg");
+}
+
+.scene-canvas[data-scene3d="forest-rays"] {
+  background-image: url("scenes/forest-rays.jpg");
+}
+
+.scene-canvas[data-scene3d="pier"] {
+  background-image: url("scenes/pier.jpg");
+}
+
+.scene-canvas[data-scene3d="fog-forest"] {
+  background-image: url("scenes/fog-forest.jpg");
+}
+
+.scene-canvas[data-scene3d="black-sand"] {
+  background-image: url("scenes/black-sand.jpg");
+}
+
+.scene-canvas[data-scene3d="waves"] {
+  background-image: url("scenes/waves.jpg");
 }
 
 .page-atmosphere {
