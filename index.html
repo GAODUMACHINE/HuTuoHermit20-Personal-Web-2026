@@ -6,10 +6,9 @@
     <meta name="theme-color" content="#1d8fb8">
     <meta name="description" content="滹沱隐士的个人知识站，记录学习、科研日常、开源实践与原创写作。">
     <title>滹沱隐士 — 学习、研究与开源</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preload" as="image" href="assets/scenes/volcano.jpg" fetchpriority="high">
+    <link rel="stylesheet" href="assets/fonts.css">
     <link rel="stylesheet" href="assets/scene3d.css">
     <script>
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -777,7 +776,7 @@
       </footer>
     </div>
 
-    <script src="assets/scene3d.bundle.js" type="module"></script>
+    <script src="assets/scene-loader.js" defer></script>
     <script>
       (() => {
         if (matchMedia("(prefers-reduced-motion: reduce)").matches) {

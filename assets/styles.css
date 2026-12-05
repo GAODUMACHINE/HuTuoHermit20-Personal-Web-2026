@@ -1,3 +1,25 @@
+@font-face {
+  font-family: "Noto Sans SC";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src:
+    local("Noto Sans SC"),
+    local("Noto Sans CJK SC"),
+    url("fonts/noto-sans-sc-subset.woff2?v=20261205-2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Serif SC";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src:
+    local("Noto Serif SC"),
+    local("Noto Serif CJK SC"),
+    url("fonts/noto-serif-sc-subset.woff2?v=20261205-2") format("woff2");
+}
+
 :root {
   color-scheme: light;
   --bg: #f5f8fa;

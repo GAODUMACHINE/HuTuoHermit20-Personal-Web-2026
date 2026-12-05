@@ -1,0 +1,13 @@
+Noto Sans SC
+Copyright (c) 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name "Source".
+
+Noto Serif SC
+Copyright (c) 2017-2023 Adobe (http://www.adobe.com/).
+
+Both fonts are distributed under the SIL Open Font License, Version 1.1.
+The complete license text is provided in OFL.txt.
+
+Project and source information:
+https://fonts.google.com/noto
+http://www.adobe.com/type/
+http://scripts.sil.org/OFL

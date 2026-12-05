@@ -29,7 +29,8 @@ node <taste-skill-directory>/scripts/inspect.mjs http://localhost:4173/
 
 - 所有文章、学习条目、工程条款、近期记录和公开链接分组当前为空。
 - 当前没有登录后台、数据库、访问统计、评论提交、B 站抓取或 Edge 插件。
-- 16 组自然场景由本地 Three.js 渲染，不依赖视频或远程图片；字体从 Google Fonts 加载 Noto Serif SC / Noto Sans SC，未加载时使用系统中文字体回退。
+- 16 组自然场景由本地 Three.js 渲染，不依赖视频或远程图片；场景首帧优先显示，Three.js 在浏览器空闲时加载。
+- Noto Serif SC / Noto Sans SC 以本地 WOFF2 子集提供，字体加载完成前使用系统中文字体回退。
 - “关于”页的联系方式尚未设置，因此没有生成虚构邮箱。
 - 原始示意图由 `scripts/generate-art.mjs` 在本地生成，不冒充个人照片或真实作品。
 - 学术前沿的论文元数据来自 arXiv Atom API；每日巡检汇总 `cs.AI` 与 `cs.RO`，不代表版主已逐篇评价。
@@ -51,6 +52,8 @@ node <taste-skill-directory>/scripts/inspect.mjs http://localhost:4173/
 - `assets/scene3d.js`：16 套自然场景的低多边形 WebGL 渲染与指针视差。
 - `assets/scene3d.bundle.js`：供线上加载的压缩单文件场景包。
 - `assets/scenes/`：由本地 WebGL 场景导出的低体积首帧，用于慢网速与 WebGL 不可用时的即时背景。
+- `assets/scene-loader.js`：首屏后按网络、内存与动效偏好决定是否加载交互式场景。
+- `assets/fonts/`：按站内字符集裁剪的思源宋体／黑体 WOFF2 与 OFL 许可证。
 - `assets/vendor/three.module.js`：本地固定版本 Three.js 与许可证。
 - `assets/site.js`：主题记忆、移动导航、站内搜索、arXiv 列表筛选与加载。
 - `assets/data/arxiv.json`：最近一次 arXiv 元数据快照。

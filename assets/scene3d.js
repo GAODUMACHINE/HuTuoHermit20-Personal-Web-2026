@@ -2615,6 +2615,7 @@ class CinemaScene {
     this.clock = new THREE.Clock();
     this.visible = true;
     this.frame = 0;
+    this.lastRenderTime = 0;
     this.applyTheme();
     this.renderer = new THREE.WebGLRenderer({
       canvas,
@@ -2622,7 +2623,10 @@ class CinemaScene {
       alpha: false,
       powerPreference: "high-performance"
     });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    const mobile = window.innerWidth < 720;
+    this.renderer.setPixelRatio(
+      Math.min(window.devicePixelRatio || 1, mobile ? 1 : 1.25)
+    );
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.02;
@@ -2738,6 +2742,12 @@ class CinemaScene {
 
   animate() {
     if (!this.visible) return;
+    const now = performance.now();
+    if (now - this.lastRenderTime < 1000 / 30) {
+      this.frame = requestAnimationFrame(this.animate);
+      return;
+    }
+    this.lastRenderTime = now;
     const time = this.clock.getElapsedTime();
     if (this.waterUniforms) this.waterUniforms.uTime.value = time;
     for (let i = 0; i < this.clouds.length; i++) {
