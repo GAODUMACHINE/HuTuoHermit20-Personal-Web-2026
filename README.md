@@ -21,8 +21,8 @@ npm run dev
 ```powershell
 npm run check
 npm run audit
-node <taste-skill-directory>\scripts\lint.mjs .
-node <taste-skill-directory>\scripts\inspect.mjs http://localhost:4173/
+node <taste-skill-directory>/scripts/lint.mjs .
+node <taste-skill-directory>/scripts/inspect.mjs http://localhost:4173/
 ```
 
 ## 当前边界

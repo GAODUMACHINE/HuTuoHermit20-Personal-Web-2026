@@ -16,7 +16,7 @@ https://github.com/GAODUMACHINE/HuTuoHermit20-Personal-Web-2026
 如果远端确实是空仓库，并准备使用本机的 Git for Windows 或 GitHub Desktop：
 
 ```powershell
-cd <project-directory>
+cd <项目目录>
 git init -b main
 git add .
 git commit -m "feat: initialize empty personal knowledge site"
