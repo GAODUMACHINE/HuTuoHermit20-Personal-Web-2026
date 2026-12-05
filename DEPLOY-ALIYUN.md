@@ -42,8 +42,9 @@ git push -u origin main
    | `@` | `A` | ECS 公网 IP | 600 |
    | `www` | `A` | ECS 公网 IP | 600 |
 
-6. 删除冲突的旧 A/AAAA 记录。不要同时把 `@` 配成 A 记录和 CNAME。
-7. 在本地验证：
+6. 先确认域名当前使用哪一组权威 DNS。如果域名控制台仍显示 Cloudflare 等外部 NS，那么在阿里云云解析中添加记录不会生效；要么把 NS 改回阿里云分配的名称服务器，要么直接在当前权威 DNS 服务商处添加上面的 A 记录。
+7. 删除冲突的旧 A/AAAA 记录。不要同时把 `@` 配成 A 记录和 CNAME。
+8. 在本地验证：
 
    ```powershell
    Resolve-DnsName hutuohermit20.top
