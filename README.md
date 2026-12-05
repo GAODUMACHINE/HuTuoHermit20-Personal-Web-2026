@@ -1,6 +1,6 @@
 # 滹沱隐士 · hutuohermit20.top
 
-个人知识站的静态优先首版。当前交付覆盖首页、科学之旅、工程宪法、知识专区、文章空态、快捷链接、关于、隐私说明与 404 页面，并包含亮暗主题、移动端导航和站内搜索。
+个人知识站的静态优先首版。当前交付覆盖首页、科学之旅、工程宪法、知识专区、开源推荐、科研日常、学术前沿、隐士文集、心潮澎湃、快捷链接、关于、隐私说明与 404 页面，并包含亮暗主题、移动端导航和站内搜索。
 
 所有个人资料、文章、学习路线、工程条款和快捷链接当前均为空。页面使用明确的空状态，不使用虚构内容填充。
 
@@ -10,6 +10,7 @@
 
 ```powershell
 npm run art
+npm run arxiv
 npm run dev
 ```
 
@@ -31,27 +32,32 @@ node <taste-skill-directory>\scripts\inspect.mjs http://localhost:4173/
 - 页面不发送内容到外部服务，不加载远程字体、远程图片或第三方分析脚本。
 - “关于”页的联系方式尚未设置，因此没有生成虚构邮箱。
 - 原始示意图由 `scripts/generate-art.mjs` 在本地生成，不冒充个人照片或真实作品。
+- 学术前沿的论文元数据来自 arXiv Atom API；每日巡检汇总 `cs.AI` 与 `cs.RO`，不代表版主已逐篇评价。
+- 开源推荐、科研日常、隐士文集与心潮澎湃当前为空，等待版主正式内容。
 
 ## 部署
 
 - 阿里云域名解析、ECS、Nginx、HTTPS 与 GitHub Actions 步骤见 `DEPLOY-ALIYUN.md`。
 - Nginx 配置见 `deploy/nginx-hutuohermit20.top.conf`。
 - 远端仓库：`https://github.com/GAODUMACHINE/HuTuoHermit20-Personal-Web-2026`。
+- arXiv 每日更新见 `.github/workflows/arxiv-monitor.yml`，默认北京时间约 09:17 执行，也可在 Actions 页面手动运行。
 
 ## 技术结构
 
 - `*.html`：可直接部署的多页静态站点。
 - `assets/styles.css`：设计 Tokens、亮暗主题、响应式布局与动效。
-- `assets/site.js`：主题记忆、移动导航、站内搜索、筛选与复制功能。
+- `assets/site.js`：主题记忆、移动导航、站内搜索、arXiv 列表筛选与加载。
+- `assets/data/arxiv.json`：最近一次 arXiv 元数据快照。
 - `server.mjs`：零依赖本地静态服务器。
 - `scripts/generate-art.mjs`：本地生成原创 PNG 示意图。
+- `scripts/fetch-arxiv.mjs`：抓取并去重 `cs.AI`、`cs.RO` 新论文。
 - 视觉检查截图与本地评审记录保存在 `.taste-skill/`，不纳入远端仓库。
 
 ## 下一阶段
 
 建议按以下顺序继续：
 
-1. 确认正式文案、工程条款、文章样稿、头像与公开链接。
+1. 确认正式文案、工程条款、开源推荐、科研日常、文集样稿、头像与公开链接。
 2. 建立 PostgreSQL 数据模型与登录后台。
 3. 实现内容管理、软删除、版本历史与模块化页面编排。
 4. 接入访问统计、掩码 IP、审计日志与评论审核。

@@ -182,7 +182,19 @@ git pull --ff-only
 
 只把部署公钥加入服务器 `authorized_keys`，私钥只放在 GitHub Actions Secrets 中。不要复用个人日常 SSH 密钥。
 
-## 八、当前阶段不要做的事
+## 八、学术前沿每日更新
+
+仓库中的 `.github/workflows/arxiv-monitor.yml` 每天北京时间约 09:17 运行：
+
+1. 请求 arXiv API 的 `cs.AI` 与 `cs.RO` 最新论文。
+2. 写入 `assets/data/arxiv.json`，并与上一份快照按 arXiv ID 去重。
+3. 数据有变化时自动提交，并由部署工作流发布。
+
+也可以进入 GitHub 仓库的 `Actions → Update arXiv cs.AI and cs.RO → Run workflow` 手动执行。第一次执行时，在仓库 `Settings → Actions → General → Workflow permissions` 中允许 `Read and write permissions`。
+
+当前自动化只保留 arXiv 原始元数据，不做研究相关性筛选，也不写入 Zotero。若后续需要按个人研究方向筛选并归档到 Zotero，再补充研究关键词和 Zotero API 配置。
+
+## 九、当前阶段不要做的事
 
 - 不要把 GitHub PAT、SSH 私钥、数据库密码写进 HTML、JS、README 或 Actions YAML。
 - 不要把管理后台直接暴露在静态站点目录。

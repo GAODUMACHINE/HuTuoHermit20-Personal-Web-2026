@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "art": "node scripts/generate-art.mjs",
+    "arxiv": "node scripts/fetch-arxiv.mjs",
     "dev": "node server.mjs",
     "start": "node server.mjs",
-    "check": "node scripts/check-local.mjs",
+    "check": "node scripts/check-local.mjs && node scripts/check-arxiv.mjs",
     "audit": "node scripts/audit-project.mjs"
   }
 }

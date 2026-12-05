@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hutuohermit20.top/sitemap.xml

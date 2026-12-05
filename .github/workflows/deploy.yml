@@ -59,6 +59,8 @@ jobs:
           rsync -az \
             -e "ssh -i ~/.ssh/deploy_key -p ${ALIYUN_PORT:-22}" \
             --include='/*.html' \
+            --include='/robots.txt' \
+            --include='/sitemap.xml' \
             --include='/assets/***' \
             --exclude='*' \
             ./ "$ALIYUN_USER@$ALIYUN_HOST:/var/www/hutuohermit20.top/"
