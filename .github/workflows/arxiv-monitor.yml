@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: "17 1 * * *"
   workflow_dispatch:
+  push:
+    paths:
+      - scripts/fetch-arxiv.mjs
+      - .github/workflows/arxiv-monitor.yml
 
 permissions:
   contents: write
