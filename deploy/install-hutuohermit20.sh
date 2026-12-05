@@ -30,7 +30,24 @@ if [[ -f "$NGINX_SITE" ]]; then
 fi
 
 install -d -m 0755 "$SITE_ROOT"
+set +e
 unzip -o "$ARCHIVE" -d "$SITE_ROOT"
+UNZIP_STATUS=$?
+set -e
+
+# PowerShell-created ZIPs can trigger a benign path-separator warning with exit 1.
+if [[ "$UNZIP_STATUS" -gt 1 ]]; then
+  echo "Unzip failed with status ${UNZIP_STATUS}." >&2
+  exit "$UNZIP_STATUS"
+fi
+
+for required in index.html 404.html assets/styles.css assets/site.js; do
+  if [[ ! -f "${SITE_ROOT}/${required}" ]]; then
+    echo "Deployment archive is incomplete: missing ${required}" >&2
+    exit 1
+  fi
+done
+
 chown -R www-data:www-data "$SITE_ROOT"
 
 install -m 0644 "$CONFIG" "$NGINX_SITE"
