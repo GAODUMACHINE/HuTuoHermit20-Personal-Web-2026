@@ -45,3 +45,16 @@ sudo certbot --nginx -d hutuohermit20.top -d www.hutuohermit20.top
 ```
 
 只有 `hutuohermit20.top` 的 HTTPS 正常后，才建议强制全站 HTTPS。
+
+## 每日同步 arXiv 数据
+
+GitHub Actions 每天约 09:17 更新仓库中的 `assets/data/arxiv.json`。服务器上的 systemd timer 每天约 09:45 拉取该公开 JSON，校验后原子替换线上文件：
+
+```bash
+sudo install -m 0755 /tmp/refresh-arxiv.sh /usr/local/sbin/hutuo-refresh-arxiv
+sudo install -m 0644 /tmp/hutuo-arxiv-refresh.service /etc/systemd/system/
+sudo install -m 0644 /tmp/hutuo-arxiv-refresh.timer /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now hutuo-arxiv-refresh.timer
+systemctl list-timers hutuo-arxiv-refresh.timer
+```
