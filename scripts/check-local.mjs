@@ -9,6 +9,7 @@ const required = [
   "assets/cinematic.css",
   "assets/scene3d.css",
   "assets/scene3d.js",
+  "assets/scene3d.bundle.js",
   "assets/vendor/three.module.js",
   "assets/vendor/three.core.js",
   "assets/favicon.svg",

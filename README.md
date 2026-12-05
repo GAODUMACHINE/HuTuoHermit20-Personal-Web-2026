@@ -49,6 +49,7 @@ node <taste-skill-directory>/scripts/inspect.mjs http://localhost:4173/
 - `assets/cinematic.css`：栏目页的思源宋体展示字、深色玻璃界面和场景容器。
 - `assets/scene3d.css`：3D 画布、主题色变量与文字对比层。
 - `assets/scene3d.js`：16 套自然场景的低多边形 WebGL 渲染与指针视差。
+- `assets/scene3d.bundle.js`：供线上加载的压缩单文件场景包。
 - `assets/vendor/three.module.js`：本地固定版本 Three.js 与许可证。
 - `assets/site.js`：主题记忆、移动导航、站内搜索、arXiv 列表筛选与加载。
 - `assets/data/arxiv.json`：最近一次 arXiv 元数据快照。
