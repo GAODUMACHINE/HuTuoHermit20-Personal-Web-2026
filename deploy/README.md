@@ -2,6 +2,9 @@
 
 本目录不会修改或删除现有的 LightCloudMaster 站点。所有路径都使用 `hutuohermit20.top` 专属名称。
 
+- 首次签发证书前使用 `nginx-hutuohermit20.top.bootstrap.conf`。
+- 证书签发完成后使用 `nginx-hutuohermit20.top.conf`，其中已包含 HTTPS 与安全响应头。
+
 ## 上传文件
 
 在项目根目录执行：

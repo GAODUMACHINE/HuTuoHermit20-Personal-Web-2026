@@ -19,8 +19,13 @@ for (const page of pages) {
   const html = readFileSync(pagePath, "utf8");
   if (!/<html lang="zh-CN">/.test(html)) failures.push(`${page}: missing zh-CN language`);
   if (!/<h1[\s>]/.test(html)) failures.push(`${page}: missing h1`);
-  if (!/class="site-header"/.test(html)) failures.push(`${page}: missing site header`);
-  if (!/class="site-footer"/.test(html)) failures.push(`${page}: missing site footer`);
+  if (page === "index.html") {
+    if (!/class="viewport"/.test(html)) failures.push(`${page}: missing cinematic viewport`);
+    if (!/class="footer"/.test(html)) failures.push(`${page}: missing cinematic footer`);
+  } else {
+    if (!/class="site-header"/.test(html)) failures.push(`${page}: missing site header`);
+    if (!/class="site-footer"/.test(html)) failures.push(`${page}: missing site footer`);
+  }
 
   for (const match of html.matchAll(/<(?:a|link|script|img)[^>]+(?:href|src)="([^"]+)"/g)) {
     const target = match[1];

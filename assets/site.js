@@ -380,6 +380,9 @@
   });
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (reduceMotion.matches) {
+    document.querySelectorAll(".page-atmosphere video").forEach((video) => video.pause());
+  }
   const revealItems = [...document.querySelectorAll("[data-reveal]")];
   if (reduceMotion.matches || !("IntersectionObserver" in window)) {
     revealItems.forEach((item) => item.classList.add("is-in"));
