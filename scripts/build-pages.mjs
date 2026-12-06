@@ -203,7 +203,6 @@ function footer(activeFile = "") {
   return `<footer class="site-footer">
     <div class="container site-map" id="sitemap">
       <div class="site-map-head">
-        <span class="site-map-code">HTH20</span>
         <h2 class="site-map-title">网站地图</h2>
       </div>
       <div class="site-map-grid">${footerGroups(activeFile)}</div>

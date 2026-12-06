@@ -328,13 +328,6 @@ main,
   margin-bottom: clamp(2.2rem, 4vw, 4rem);
 }
 
-.site-map-code {
-  color: var(--accent);
-  font-family: var(--font-display);
-  font-size: 1rem;
-  letter-spacing: 0.08em;
-}
-
 .site-map-title {
   margin: 0;
   font-family: var(--font-display);
