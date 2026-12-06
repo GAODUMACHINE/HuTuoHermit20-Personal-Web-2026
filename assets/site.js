@@ -39,13 +39,14 @@
   });
 
   const outlookButton = document.querySelector("[data-outlook-popup]");
-  outlookButton?.addEventListener("click", () => {
+  outlookButton?.addEventListener("click", (event) => {
     const popup = window.open(
       "https://outlook.live.com/mail/",
       "hutuo-outlook",
       "popup=yes,width=420,height=560,resizable=yes,scrollbars=yes"
     );
     if (!popup) return;
+    event.preventDefault();
     window.setTimeout(() => {
       try {
         popup.close();

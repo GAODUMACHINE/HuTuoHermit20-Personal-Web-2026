@@ -382,8 +382,7 @@ main,
   background: transparent;
 }
 
-.quick-links a,
-.quick-links button {
+.quick-links a {
   display: grid;
   width: 2.75rem;
   height: 2.75rem;
@@ -397,8 +396,7 @@ main,
   transition: color 0.2s ease, transform 0.2s ease;
 }
 
-.quick-links a:hover,
-.quick-links button:hover {
+.quick-links a:hover {
   color: var(--accent);
   transform: translateY(-2px);
 }
@@ -408,11 +406,11 @@ main,
   height: 1.35rem;
 }
 
-.quick-links a svg {
+.quick-links a:not([data-outlook-popup]) svg {
   fill: currentColor;
 }
 
-.quick-links button svg {
+.quick-links a[data-outlook-popup] svg {
   fill: none;
   stroke: currentColor;
 }
