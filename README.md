@@ -33,7 +33,7 @@ npm run dev
 https://hutuohermit20.top/yahan6504/
 ```
 
-管理端使用独立 `hutuo-admin.service` 运行，登录密码以 `scrypt` 加盐单向哈希保存在服务器，不写入仓库；会话使用 HttpOnly Cookie、CSRF 校验和登录限流。发布内容会同时更新服务端权威副本、公开 JSON 快照，并在 `/var/backups/hutuo-admin` 保留最近 60 次原子快照。
+管理端使用独立 `hutuo-admin.service` 运行，登录密码以 `scrypt` 加盐单向哈希保存在服务器，不写入仓库；会话使用 HttpOnly Cookie、CSRF 校验和登录限流。发布内容会同时更新服务端权威副本、公开 JSON 快照，并在 `/var/backups/hutuo-admin` 保留最近 60 次原子快照。文章阅读次数与阅读时长保存在服务器本地，不记录访客 IP、Cookie 或设备信息。
 
 每条内容至少需要：
 

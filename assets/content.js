@@ -302,6 +302,71 @@
       }
     }
     detailHost.hidden = false;
+    trackReading(board, item);
+  }
+
+  function trackReading(board, item) {
+    let token = "";
+    let accumulatedMs = 0;
+    let activeSince =
+      document.visibilityState === "visible" ? performance.now() : null;
+
+    const captureActiveTime = () => {
+      if (activeSince !== null) {
+        accumulatedMs += performance.now() - activeSince;
+        activeSince = null;
+      }
+    };
+
+    const resumeActiveTime = () => {
+      if (document.visibilityState === "visible" && activeSince === null) {
+        activeSince = performance.now();
+      }
+    };
+
+    const flush = () => {
+      if (!token) return;
+      captureActiveTime();
+      const seconds = Math.floor(accumulatedMs / 1000);
+      if (seconds < 2) {
+        resumeActiveTime();
+        return;
+      }
+      accumulatedMs -= seconds * 1000;
+      fetch("/api/public/metrics/read", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token, seconds }),
+        keepalive: true
+      }).catch(() => {});
+      resumeActiveTime();
+    };
+
+    fetch("/api/public/metrics/view", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ board, id: item.id }),
+      keepalive: true
+    })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((payload) => {
+        if (payload?.token) token = payload.token;
+      })
+      .catch(() => {});
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") {
+        captureActiveTime();
+        flush();
+      } else {
+        resumeActiveTime();
+      }
+    });
+    window.addEventListener("pagehide", () => {
+      captureActiveTime();
+      flush();
+    });
+    window.setInterval(flush, 30000);
   }
 
   const loadContent = async () => {
