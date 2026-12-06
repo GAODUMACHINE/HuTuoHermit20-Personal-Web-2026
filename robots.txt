@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /yahan6504/
 
 Sitemap: https://hutuohermit20.top/sitemap.xml

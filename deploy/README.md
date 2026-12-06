@@ -61,3 +61,22 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now hutuo-arxiv-refresh.timer
 systemctl list-timers hutuo-arxiv-refresh.timer
 ```
+
+## 版主管理服务
+
+管理端由 `hutuo-admin.service` 提供，仅监听 `127.0.0.1:3020`，Nginx 代理：
+
+- `https://hutuohermit20.top/yahan6504/`
+- `https://hutuohermit20.top/api/public/content`
+
+安装包和凭据哈希文件分别上传到 `/tmp` 后执行：
+
+```bash
+sudo bash /tmp/install-hutuo-admin.sh \
+  /tmp/hutuo-admin.zip \
+  /tmp/hutuo-admin-credentials.json \
+  /tmp/hutuo-admin.service \
+  /tmp/nginx-hutuohermit20.top.conf
+```
+
+凭据文件只包含账号与 scrypt 哈希，不会提交到 Git。管理数据保存在 `/var/lib/hutuo-admin`，内容快照保存在 `/var/backups/hutuo-admin`。

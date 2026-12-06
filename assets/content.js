@@ -304,11 +304,19 @@
     detailHost.hidden = false;
   }
 
-  fetch("assets/data/content.json", { cache: "no-cache" })
-    .then((response) => {
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      return response.json();
-    })
+  const loadContent = async () => {
+    try {
+      const live = await fetch("/api/public/content", { cache: "no-cache" });
+      if (live.ok) return await live.json();
+    } catch {
+      // The static preview has no admin API; use the committed seed.
+    }
+    const fallback = await fetch("assets/data/content.json", { cache: "no-cache" });
+    if (!fallback.ok) throw new Error(`HTTP ${fallback.status}`);
+    return fallback.json();
+  };
+
+  loadContent()
     .then((payload) => {
       const boards = payload.boards || {};
       boardHosts.forEach((host) => {

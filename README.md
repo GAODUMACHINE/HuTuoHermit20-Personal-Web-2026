@@ -27,6 +27,14 @@ npm run dev
 
 公开内容保存在 `assets/data/content.json`。访客页面没有写入口；只有拥有仓库写入权限的版主可以编辑该文件并通过 GitHub 发布。
 
+正式服务器同时提供可视化版主管理端：
+
+```text
+https://hutuohermit20.top/yahan6504/
+```
+
+管理端使用独立 `hutuo-admin.service` 运行，登录密码以 `scrypt` 加盐单向哈希保存在服务器，不写入仓库；会话使用 HttpOnly Cookie、CSRF 校验和登录限流。发布内容会同时更新服务端权威副本、公开 JSON 快照，并在 `/var/backups/hutuo-admin` 保留最近 60 次原子快照。
+
 每条内容至少需要：
 
 ```json
@@ -73,6 +81,7 @@ node <taste-skill-directory>/scripts/inspect.mjs http://localhost:4173/
 - `assets/frontier.js`：渲染 arXiv cs.xx 分区入口和分区当日推送页。
 - `assets/data/arxiv.json`：最近一次 arXiv 元数据快照。
 - `assets/data/content.json`：版主维护的全部个人栏目内容。
+- `admin/`：版主登录、内容发布、媒体上传与密码修改服务。
 - `assets/scenes/`：各栏目 50% 不透明度的首帧场景。
 - `assets/fonts/`：本地 Noto Serif SC / Noto Sans SC 子集。
 - `assets/images/sxist-emblem.png`：山西科技学院官网“学校标识”页校徽的网页尺寸版本，仅用于页脚外部链接。
