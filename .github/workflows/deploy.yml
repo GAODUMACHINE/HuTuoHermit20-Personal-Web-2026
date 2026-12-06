@@ -58,6 +58,7 @@ jobs:
         run: |
           rsync -az \
             -e "ssh -i ~/.ssh/deploy_key -p ${ALIYUN_PORT:-22}" \
+            --exclude='/assets/data/content.json' \
             --include='/*.html' \
             --include='/robots.txt' \
             --include='/sitemap.xml' \
