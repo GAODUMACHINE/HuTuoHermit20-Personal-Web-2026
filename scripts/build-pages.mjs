@@ -229,7 +229,7 @@ function pageHead(page) {
     <meta name="theme-color" content="#17646d">
     <meta name="description" content="${page.description}">
     <title>${page.title}${suffix}</title>
-    <link rel="icon" href="assets/favicon.svg?v=20261206-transparent" type="image/svg+xml">
+    <link rel="icon" href="assets/favicon.svg?v=20261206-h" type="image/svg+xml">
     <link rel="canonical" href="${siteUrl}/${page.file === "index.html" ? "" : page.file}">
     <link rel="preload" as="image" href="assets/scenes/${page.scene}.jpg" fetchpriority="high">
     <link rel="stylesheet" href="assets/fonts.css">
