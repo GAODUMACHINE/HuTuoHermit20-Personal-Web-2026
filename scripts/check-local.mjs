@@ -60,7 +60,7 @@ for (const page of pages) {
   if (!/class="site-footer"/.test(html)) failures.push(`${page}: missing site footer`);
   if (!/HTH20/.test(html) || !/网站地图/.test(html)) failures.push(`${page}: missing HTH20 site map`);
   if (page === "index.html") {
-    if (!/滹沱小居——一位隐士的空间/.test(html)) failures.push(`${page}: missing home title`);
+    if (!/滹沱小居 一位隐士的空间/.test(html)) failures.push(`${page}: missing home title`);
   }
 
   for (const match of html.matchAll(/<(?:a|link|script|img)[^>]+(?:href|src)="([^"]+)"/g)) {

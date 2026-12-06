@@ -179,6 +179,7 @@ main,
 
 .desktop-nav {
   display: flex;
+  margin-left: auto;
   align-items: center;
   gap: clamp(0.9rem, 2vw, 1.8rem);
 }
@@ -273,7 +274,7 @@ main,
 }
 
 .home-title {
-  max-width: 16ch;
+  max-width: 9ch;
   margin: 0;
   color: var(--night-ink);
   font-family: var(--font-display);
@@ -282,10 +283,7 @@ main,
   line-height: 0.98;
   letter-spacing: -0.035em;
   text-wrap: balance;
-}
-
-.home-title span {
-  display: block;
+  word-break: keep-all;
 }
 
 .home-creed {
@@ -295,6 +293,22 @@ main,
   font-family: var(--font-display);
   font-size: clamp(1.22rem, 2vw, 1.85rem);
   line-height: 1.55;
+}
+
+.home-timeline {
+  min-height: 68svh;
+  padding-block: clamp(4rem, 8vw, 7rem);
+  background: var(--paper);
+  color: var(--paper-ink);
+}
+
+.home-timeline-title {
+  max-width: 18ch;
+  margin: 0 0 clamp(2rem, 5vw, 4rem);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.2vw, 4rem);
+  font-weight: 400;
+  line-height: 1.18;
 }
 
 .site-map {
@@ -320,22 +334,21 @@ main,
 .site-map-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 4.2rem);
+  font-size: clamp(1.7rem, 3.2vw, 3.2rem);
   font-weight: 400;
   line-height: 1;
 }
 
 .site-map-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--gutter);
 }
 
 .map-group h3 {
-  min-height: 3.2em;
-  margin: 0 0 1.15rem;
+  margin: 0 0 0.75rem;
   font-family: var(--font-display);
-  font-size: clamp(1.2rem, 1.8vw, 1.65rem);
+  font-size: clamp(1.1rem, 1.5vw, 1.4rem);
   font-weight: 400;
   line-height: 1.35;
 }
@@ -364,35 +377,44 @@ main,
   flex-wrap: wrap;
   gap: 0.6rem 1.8rem;
   align-items: baseline;
-  margin-top: clamp(3rem, 6vw, 5.5rem);
+  margin-top: clamp(2.5rem, 4vw, 3.5rem);
   padding-top: 1.4rem;
   background: transparent;
 }
 
-.quick-links h3 {
-  width: 100%;
-  margin: 0 0 0.25rem;
-  color: var(--night-muted);
-  font-size: 0.88rem;
-  font-weight: 400;
-}
-
 .quick-links a,
 .quick-links button {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
   padding: 0;
+  place-items: center;
   border: 0;
   background: none;
   color: var(--night-ink);
   cursor: pointer;
-  font-size: 1rem;
-  text-decoration: underline;
-  text-decoration-color: rgb(255 255 255 / 34%);
-  text-underline-offset: 0.22em;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .quick-links a:hover,
 .quick-links button:hover {
   color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.quick-links svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.quick-links a svg {
+  fill: currentColor;
+}
+
+.quick-links button svg {
+  fill: none;
+  stroke: currentColor;
 }
 
 .footer-meta {
@@ -1120,7 +1142,7 @@ body.home-page .home-main {
   }
 
   .home-title {
-    max-width: 100%;
+    max-width: 10ch;
     font-size: clamp(2.3rem, 9.2vw, 3.6rem);
   }
 

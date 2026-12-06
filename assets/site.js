@@ -38,44 +38,21 @@
     navMenus.forEach((item) => item.removeAttribute("open"));
   });
 
-  const emailButton = document.querySelector("[data-copy-email]");
-  const emailDialog = document.querySelector("[data-email-dialog]");
-  const emailNote = emailDialog?.querySelector("[data-email-note]");
-
-  const fallbackCopy = (value) => {
-    const field = document.createElement("textarea");
-    field.value = value;
-    field.setAttribute("readonly", "");
-    field.style.position = "fixed";
-    field.style.opacity = "0";
-    document.body.append(field);
-    field.select();
-    const copied = document.execCommand("copy");
-    field.remove();
-    return copied;
-  };
-
-  emailButton?.addEventListener("click", async () => {
-    const address = emailButton.dataset.copyEmail;
-    if (!address) return;
-    let copied = false;
-    try {
-      await navigator.clipboard.writeText(address);
-      copied = true;
-    } catch {
-      copied = fallbackCopy(address);
-    }
-    if (emailNote) {
-      emailNote.textContent = copied ? "邮箱地址已复制。" : "请手动选择并复制邮箱地址。";
-    }
-    emailDialog?.showModal();
-  });
-
-  emailDialog?.querySelector("[data-email-close]")?.addEventListener("click", () => {
-    emailDialog.close();
-  });
-  emailDialog?.addEventListener("click", (event) => {
-    if (event.target === emailDialog) emailDialog.close();
+  const outlookButton = document.querySelector("[data-outlook-popup]");
+  outlookButton?.addEventListener("click", () => {
+    const popup = window.open(
+      "https://outlook.live.com/mail/",
+      "hutuo-outlook",
+      "popup=yes,width=420,height=560,resizable=yes,scrollbars=yes"
+    );
+    if (!popup) return;
+    window.setTimeout(() => {
+      try {
+        popup.close();
+      } catch {
+        // Cross-origin browsing contexts can become inaccessible before close.
+      }
+    }, 3000);
   });
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
