@@ -30,6 +30,12 @@ if [[ -f "$NGINX_SITE" ]]; then
 fi
 
 install -d -m 0755 "$SITE_ROOT"
+CONTENT_FILE="${SITE_ROOT}/assets/data/content.json"
+CONTENT_BACKUP="$(mktemp)"
+trap 'rm -f "$CONTENT_BACKUP"' EXIT
+if [[ -f "$CONTENT_FILE" ]]; then
+  cp "$CONTENT_FILE" "$CONTENT_BACKUP"
+fi
 set +e
 unzip -o "$ARCHIVE" -d "$SITE_ROOT"
 UNZIP_STATUS=$?
@@ -49,6 +55,19 @@ for required in index.html 404.html assets/styles.css assets/site.js; do
 done
 
 chown -R www-data:www-data "$SITE_ROOT"
+
+# Server-side publishing owns this file. A static code deploy must not replace it.
+if [[ -s "$CONTENT_BACKUP" ]]; then
+  install -m 0664 "$CONTENT_BACKUP" "$CONTENT_FILE"
+fi
+if id hutuo-admin >/dev/null 2>&1; then
+  chown hutuo-admin:www-data \
+    "${SITE_ROOT}/assets/data" \
+    "$CONTENT_FILE" \
+    "${SITE_ROOT}/assets/uploads"
+  chmod 0775 "${SITE_ROOT}/assets/data" "${SITE_ROOT}/assets/uploads"
+  chmod 0664 "$CONTENT_FILE"
+fi
 
 install -m 0644 "$CONFIG" "$NGINX_SITE"
 ln -sfn "$NGINX_SITE" "$NGINX_LINK"
