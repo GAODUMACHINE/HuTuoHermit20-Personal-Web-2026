@@ -31,10 +31,25 @@ fi
 
 install -d -m 0755 "$SITE_ROOT"
 CONTENT_FILE="${SITE_ROOT}/assets/data/content.json"
+DATA_DIR="${SITE_ROOT}/assets/data"
+UPLOADS_DIR="${SITE_ROOT}/assets/uploads"
 CONTENT_BACKUP="$(mktemp)"
 trap 'rm -f "$CONTENT_BACKUP"' EXIT
 if [[ -f "$CONTENT_FILE" ]]; then
   cp "$CONTENT_FILE" "$CONTENT_BACKUP"
+  CONTENT_UID="$(stat -c '%u' "$CONTENT_FILE")"
+  CONTENT_GID="$(stat -c '%g' "$CONTENT_FILE")"
+  CONTENT_MODE="$(stat -c '%a' "$CONTENT_FILE")"
+fi
+if [[ -d "$DATA_DIR" ]]; then
+  DATA_UID="$(stat -c '%u' "$DATA_DIR")"
+  DATA_GID="$(stat -c '%g' "$DATA_DIR")"
+  DATA_MODE="$(stat -c '%a' "$DATA_DIR")"
+fi
+if [[ -d "$UPLOADS_DIR" ]]; then
+  UPLOADS_UID="$(stat -c '%u' "$UPLOADS_DIR")"
+  UPLOADS_GID="$(stat -c '%g' "$UPLOADS_DIR")"
+  UPLOADS_MODE="$(stat -c '%a' "$UPLOADS_DIR")"
 fi
 set +e
 unzip -o "$ARCHIVE" -d "$SITE_ROOT"
@@ -59,14 +74,16 @@ chown -R www-data:www-data "$SITE_ROOT"
 # Server-side publishing owns this file. A static code deploy must not replace it.
 if [[ -s "$CONTENT_BACKUP" ]]; then
   install -m 0664 "$CONTENT_BACKUP" "$CONTENT_FILE"
+  chown "${CONTENT_UID}:${CONTENT_GID}" "$CONTENT_FILE"
+  chmod "$CONTENT_MODE" "$CONTENT_FILE"
 fi
-if id hutuo-admin >/dev/null 2>&1; then
-  chown hutuo-admin:www-data \
-    "${SITE_ROOT}/assets/data" \
-    "$CONTENT_FILE" \
-    "${SITE_ROOT}/assets/uploads"
-  chmod 0775 "${SITE_ROOT}/assets/data" "${SITE_ROOT}/assets/uploads"
-  chmod 0664 "$CONTENT_FILE"
+if [[ -d "$DATA_DIR" && -n "${DATA_UID:-}" ]]; then
+  chown "${DATA_UID}:${DATA_GID}" "$DATA_DIR"
+  chmod "$DATA_MODE" "$DATA_DIR"
+fi
+if [[ -d "$UPLOADS_DIR" && -n "${UPLOADS_UID:-}" ]]; then
+  chown "${UPLOADS_UID}:${UPLOADS_GID}" "$UPLOADS_DIR"
+  chmod "$UPLOADS_MODE" "$UPLOADS_DIR"
 fi
 
 install -m 0644 "$CONFIG" "$NGINX_SITE"

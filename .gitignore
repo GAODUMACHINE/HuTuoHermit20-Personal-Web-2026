@@ -7,5 +7,4 @@ release/
 .tools/
 backups/
 .local-admin/
-admin/.env
-admin/credentials.json
+.private-admin/
