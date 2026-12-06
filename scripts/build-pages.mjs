@@ -212,6 +212,9 @@ function footer(activeFile = "") {
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5h18v15H3v-15Zm1.8 2 7.2 5.1 7.2-5.1M4.8 17.7l5.1-6.1m9.3 6.1-5.1-6.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         </a>
       </nav>
+      <div class="footer-meta">
+        <span>© 2026 滹沱小居</span>
+      </div>
     </div>
   </footer>`;
 }
