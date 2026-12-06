@@ -75,6 +75,7 @@ node <taste-skill-directory>/scripts/inspect.mjs http://localhost:4173/
 - `assets/data/content.json`：版主维护的全部个人栏目内容。
 - `assets/scenes/`：各栏目 50% 不透明度的首帧场景。
 - `assets/fonts/`：本地 Noto Serif SC / Noto Sans SC 子集。
+- `assets/images/sxist-emblem.png`：山西科技学院官网“学校标识”页校徽的网页尺寸版本，仅用于页脚外部链接。
 
 ## 部署
 

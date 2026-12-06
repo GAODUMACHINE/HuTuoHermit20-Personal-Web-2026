@@ -406,6 +406,13 @@ main,
   height: 1.35rem;
 }
 
+.quick-links img {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
 .quick-links a:not([data-outlook-popup]) svg {
   fill: currentColor;
 }

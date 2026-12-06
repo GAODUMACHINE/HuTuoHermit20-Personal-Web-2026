@@ -35,6 +35,7 @@ const required = [
   "assets/scenes/fog-forest.jpg",
   "assets/scenes/black-sand.jpg",
   "assets/scenes/waves.jpg",
+  "assets/images/sxist-emblem.png",
   "assets/data/content.json",
   "assets/data/arxiv-categories.json",
   "assets/favicon.svg",
