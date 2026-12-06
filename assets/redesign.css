@@ -1092,6 +1092,14 @@ body.home-page .site-header {
   background: rgb(15 75 84 / 90%);
 }
 
+body.home-page .site-footer {
+  background: #0e4148;
+}
+
+body.home-page .site-footer .site-map {
+  background: transparent;
+}
+
 body.home-page .home-main {
   padding-top: 4.5rem;
 }
