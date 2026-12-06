@@ -6,9 +6,10 @@
   "scripts": {
     "art": "node scripts/generate-art.mjs",
     "arxiv": "node scripts/fetch-arxiv.mjs",
+    "build": "node scripts/build-pages.mjs",
     "dev": "node server.mjs",
     "start": "node server.mjs",
-    "check": "node scripts/check-local.mjs && node scripts/check-arxiv.mjs",
+    "check": "node scripts/check-local.mjs && node scripts/check-content.mjs && node scripts/check-arxiv.mjs",
     "audit": "node scripts/audit-project.mjs"
   }
 }

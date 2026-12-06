@@ -1,13 +1,26 @@
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-const categories = ["cs.AI", "cs.RO"];
+const categories = [
+  "cs.AI",
+  "cs.CL",
+  "cs.CV",
+  "cs.LG",
+  "cs.RO",
+  "cs.SE",
+  "cs.HC",
+  "cs.CR",
+  "cs.NI",
+  "cs.SY",
+  "cs.IR",
+  "cs.PL"
+];
 const dataPath = resolve(process.cwd(), "assets", "data", "arxiv.json");
 const tempPath = `${dataPath}.tmp`;
 const apiUrl = new URL("https://export.arxiv.org/api/query");
 apiUrl.searchParams.set("search_query", categories.map((category) => `cat:${category}`).join(" OR "));
 apiUrl.searchParams.set("start", "0");
-apiUrl.searchParams.set("max_results", "80");
+apiUrl.searchParams.set("max_results", "240");
 apiUrl.searchParams.set("sortBy", "submittedDate");
 apiUrl.searchParams.set("sortOrder", "descending");
 
@@ -99,7 +112,7 @@ for (const item of [...fetched, ...existing.items]) {
 
 const items = [...byId.values()]
   .sort((a, b) => new Date(b.published) - new Date(a.published))
-  .slice(0, 200);
+  .slice(0, 400);
 
 const payload = {
   source: "arXiv API",

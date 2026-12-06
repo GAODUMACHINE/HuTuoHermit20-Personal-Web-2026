@@ -1,0 +1,14 @@
+[
+  { "id": "cs.AI", "label": "人工智能" },
+  { "id": "cs.CL", "label": "计算语言学" },
+  { "id": "cs.CV", "label": "计算机视觉" },
+  { "id": "cs.LG", "label": "机器学习" },
+  { "id": "cs.RO", "label": "机器人学" },
+  { "id": "cs.SE", "label": "软件工程" },
+  { "id": "cs.HC", "label": "人机交互" },
+  { "id": "cs.CR", "label": "密码学与安全" },
+  { "id": "cs.NI", "label": "网络与互联网" },
+  { "id": "cs.SY", "label": "系统与控制" },
+  { "id": "cs.IR", "label": "信息检索" },
+  { "id": "cs.PL", "label": "程序语言" }
+]

@@ -6,7 +6,7 @@
   src:
     local("Noto Sans SC"),
     local("Noto Sans CJK SC"),
-    url("fonts/noto-sans-sc-subset.woff2?v=20261205-2") format("woff2");
+    url("fonts/noto-sans-sc-subset.woff2?v=20261206-1") format("woff2");
 }
 
 @font-face {
@@ -17,5 +17,5 @@
   src:
     local("Noto Serif SC"),
     local("Noto Serif CJK SC"),
-    url("fonts/noto-serif-sc-subset.woff2?v=20261205-2") format("woff2");
+    url("fonts/noto-serif-sc-subset.woff2?v=20261206-1") format("woff2");
 }

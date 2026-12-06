@@ -11,6 +11,9 @@ const required = [
   "assets/scene3d.js",
   "assets/scene3d.bundle.js",
   "assets/scene-loader.js",
+  "assets/content.js",
+  "assets/frontier.js",
+  "assets/redesign.css",
   "assets/fonts.css",
   "assets/fonts/noto-sans-sc-subset.woff2",
   "assets/fonts/noto-serif-sc-subset.woff2",
@@ -32,6 +35,8 @@ const required = [
   "assets/scenes/fog-forest.jpg",
   "assets/scenes/black-sand.jpg",
   "assets/scenes/waves.jpg",
+  "assets/data/content.json",
+  "assets/data/arxiv-categories.json",
   "assets/favicon.svg",
   "robots.txt",
   "sitemap.xml"
@@ -51,12 +56,11 @@ for (const page of pages) {
   const html = readFileSync(pagePath, "utf8");
   if (!/<html lang="zh-CN">/.test(html)) failures.push(`${page}: missing zh-CN language`);
   if (!/<h1[\s>]/.test(html)) failures.push(`${page}: missing h1`);
+  if (!/class="site-header"/.test(html)) failures.push(`${page}: missing site header`);
+  if (!/class="site-footer"/.test(html)) failures.push(`${page}: missing site footer`);
+  if (!/HTH20/.test(html) || !/网站地图/.test(html)) failures.push(`${page}: missing HTH20 site map`);
   if (page === "index.html") {
-    if (!/class="viewport"/.test(html)) failures.push(`${page}: missing cinematic viewport`);
-    if (!/class="footer"/.test(html)) failures.push(`${page}: missing cinematic footer`);
-  } else {
-    if (!/class="site-header"/.test(html)) failures.push(`${page}: missing site header`);
-    if (!/class="site-footer"/.test(html)) failures.push(`${page}: missing site footer`);
+    if (!/滹沱小居——一位隐士的空间/.test(html)) failures.push(`${page}: missing home title`);
   }
 
   for (const match of html.matchAll(/<(?:a|link|script|img)[^>]+(?:href|src)="([^"]+)"/g)) {
