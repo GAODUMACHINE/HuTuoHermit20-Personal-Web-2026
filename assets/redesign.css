@@ -1,15 +1,15 @@
 :root {
   --font-body: "Noto Sans SC", "Microsoft YaHei UI", "PingFang SC", sans-serif;
   --font-display: "Noto Serif SC", "Songti SC", "SimSun", serif;
-  --paper: #f1f3ef;
-  --paper-ink: #152528;
-  --paper-muted: #3f5154;
-  --night: #0a171b;
-  --night-raised: #102127;
-  --night-ink: #f5f3e9;
-  --night-muted: #b9c7c7;
-  --accent: #e2ba70;
-  --accent-ink: #152124;
+  --paper: #f7faf2;
+  --paper-ink: #123638;
+  --paper-muted: #426264;
+  --night: #17646d;
+  --night-raised: #1e6c72;
+  --night-ink: #fffdf3;
+  --night-muted: #d8ece5;
+  --accent: #ffd166;
+  --accent-ink: #173538;
   --danger: #9e3b2b;
   --margin: clamp(1.25rem, 3vw, 3rem);
   --gutter: clamp(1rem, 2.2vw, 2.25rem);
@@ -24,7 +24,7 @@
 html {
   min-width: 320px;
   scroll-behavior: smooth;
-  background: var(--night);
+  background: #277d80;
 }
 
 body {
@@ -32,7 +32,7 @@ body {
   min-height: 100%;
   margin: 0;
   overflow-x: hidden;
-  background: var(--night);
+  background: #277d80;
   color: var(--night-ink);
   font-family: var(--font-body);
   font-size: 17px;
@@ -116,7 +116,7 @@ video {
   z-index: 0;
   inset: 0;
   overflow: hidden;
-  background: var(--night);
+  background: #277d80;
   pointer-events: none;
 }
 
@@ -125,13 +125,14 @@ video {
   inset: 0;
   width: 100%;
   height: 100%;
+  filter: saturate(1.34) brightness(1.16) contrast(1.02);
 }
 
 .page-atmosphere::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgb(4 18 23 / 32%);
+  background: rgb(4 40 42 / 10%);
 }
 
 .site-header,
@@ -145,7 +146,7 @@ main,
   position: sticky;
   top: 0;
   z-index: 80;
-  background: rgb(8 23 27 / 94%);
+  background: #0f4b54;
   color: var(--night-ink);
 }
 
@@ -220,7 +221,7 @@ main,
   display: grid;
   min-width: 13rem;
   padding: 0.75rem;
-  background: #0b1b20;
+  background: #123f46;
 }
 
 .nav-more-panel a {
@@ -246,7 +247,7 @@ main,
   display: grid;
   gap: 1rem;
   padding: 1rem var(--margin) 1.5rem;
-  background: #091a1f;
+  background: #0d4048;
 }
 
 .mobile-nav a,
@@ -276,7 +277,7 @@ main,
 .home-title {
   max-width: 9ch;
   margin: 0;
-  color: var(--night-ink);
+  color: #fffef7;
   font-family: var(--font-display);
   font-size: clamp(3.8rem, 7.4vw, 8.2rem);
   font-weight: 400;
@@ -289,7 +290,7 @@ main,
 .home-creed {
   max-width: 34ch;
   margin: clamp(1.6rem, 3vw, 2.8rem) 0 0;
-  color: var(--night-ink);
+  color: #fff9df;
   font-family: var(--font-display);
   font-size: clamp(1.22rem, 2vw, 1.85rem);
   line-height: 1.55;
@@ -313,7 +314,7 @@ main,
 
 .site-map {
   padding-block: clamp(3.5rem, 7vw, 6.5rem) 2rem;
-  background: #0b191e;
+  background: #0e4148;
   color: var(--night-ink);
 }
 
@@ -465,7 +466,7 @@ main,
 .page-content {
   min-height: 58svh;
   padding-block: var(--section-space);
-  background: var(--paper);
+  background: #f8fbf3;
   color: var(--paper-ink);
 }
 
@@ -1084,7 +1085,7 @@ body.home-page .site-header {
   position: fixed;
   right: 0;
   left: 0;
-  background: rgb(8 23 27 / 82%);
+  background: rgb(15 75 84 / 90%);
 }
 
 body.home-page .home-main {
