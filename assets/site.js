@@ -38,22 +38,14 @@
     navMenus.forEach((item) => item.removeAttribute("open"));
   });
 
-  const outlookButton = document.querySelector("[data-outlook-popup]");
-  outlookButton?.addEventListener("click", (event) => {
-    const popup = window.open(
-      "https://outlook.live.com/mail/",
-      "hutuo-outlook",
-      "popup=yes,width=420,height=560,resizable=yes,scrollbars=yes"
-    );
-    if (!popup) return;
-    event.preventDefault();
-    window.setTimeout(() => {
-      try {
-        popup.close();
-      } catch {
-        // Cross-origin browsing contexts can become inaccessible before close.
-      }
-    }, 3000);
+  const contactButton = document.querySelector("[data-contact-open]");
+  const contactDialog = document.querySelector("[data-contact-dialog]");
+  contactButton?.addEventListener("click", () => contactDialog?.showModal());
+  contactDialog?.querySelector("[data-contact-close]")?.addEventListener("click", () => {
+    contactDialog.close();
+  });
+  contactDialog?.addEventListener("click", (event) => {
+    if (event.target === contactDialog) contactDialog.close();
   });
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");

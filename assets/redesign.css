@@ -386,7 +386,8 @@ main,
   background: transparent;
 }
 
-.quick-links a {
+.quick-links a,
+.quick-links button {
   display: grid;
   width: 2.75rem;
   height: 2.75rem;
@@ -400,7 +401,8 @@ main,
   transition: color 0.2s ease, transform 0.2s ease;
 }
 
-.quick-links a:hover {
+.quick-links a:hover,
+.quick-links button:hover {
   color: var(--accent);
   transform: translateY(-2px);
 }
@@ -418,11 +420,11 @@ main,
   object-fit: cover;
 }
 
-.quick-links a:not([data-outlook-popup]) svg {
+.quick-links a svg {
   fill: currentColor;
 }
 
-.quick-links a[data-outlook-popup] svg {
+.quick-links button svg {
   fill: none;
   stroke: currentColor;
 }
@@ -973,7 +975,7 @@ main,
   text-underline-offset: 0.18em;
 }
 
-.email-dialog,
+.contact-dialog,
 .content-dialog {
   width: min(34rem, calc(100vw - 2rem));
   padding: 0;
@@ -990,7 +992,7 @@ main,
   color: var(--paper-ink);
 }
 
-.email-dialog::backdrop,
+.contact-dialog::backdrop,
 .content-dialog::backdrop,
 .search-dialog::backdrop {
   background: rgb(3 10 13 / 72%);
@@ -1031,6 +1033,20 @@ main,
 .dialog-note {
   margin: 0.75rem 0 0;
   color: var(--night-muted);
+}
+
+.contact-dialog {
+  width: min(28rem, calc(100vw - 2rem));
+}
+
+.contact-dialog .dialog-note {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.contact-dialog .dialog-note a {
+  color: var(--accent);
+  overflow-wrap: anywhere;
 }
 
 .search-dialog {
