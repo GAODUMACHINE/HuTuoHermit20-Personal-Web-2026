@@ -203,7 +203,7 @@ function footer(activeFile = "") {
       <div class="site-map-grid">${footerGroups(activeFile)}</div>
       <nav class="quick-links" aria-label="快捷链接">
         <a href="https://www.sxist.edu.cn/" target="_blank" rel="noopener noreferrer" aria-label="山西科技学院">
-          <img src="assets/images/sxist-emblem.png" width="256" height="256" alt="">
+          <img class="sxist-emblem" src="assets/images/sxist-emblem.png" width="256" height="256" alt="">
         </a>
         <a href="https://github.com/HuTuoHermit20" target="_blank" rel="noopener noreferrer" aria-label="HuTuoHermit20 GitHub">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.17c-3.22.7-3.9-1.37-3.9-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.57-.29-5.27-1.28-5.27-5.69 0-1.26.45-2.29 1.2-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.75 0c2.19-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.75.8 1.2 1.83 1.2 3.09 0 4.42-2.71 5.39-5.29 5.68.42.36.79 1.07.79 2.16v3.2c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"></path></svg>
@@ -212,12 +212,6 @@ function footer(activeFile = "") {
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5h18v15H3v-15Zm1.8 2 7.2 5.1 7.2-5.1M4.8 17.7l5.1-6.1m9.3 6.1-5.1-6.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         </a>
       </nav>
-      <div class="footer-meta">
-        <span>© 2026 滹沱小居</span>
-        <span>内容时间统一使用北京时间，<br>属地仅公开到省级</span>
-        <a href="privacy.html">隐私说明</a>
-        <a href="sitemap.xml">站点索引</a>
-      </div>
     </div>
   </footer>`;
 }
@@ -271,7 +265,7 @@ function homePage() {
     <main class="home-main" id="main">
       <section class="home-hero container">
         <h1 class="home-title">滹沱小居 一位隐士的空间</h1>
-        <p class="home-creed">把学识深耕祖国的大地，做顺应时代的人民工程师！</p>
+        <p class="home-creed">把学识深耕祖国的大地，<br>做顺应时代的人民工程师！</p>
       </section>
       <section class="home-timeline" id="timeline" aria-labelledby="timeline-title">
         <div class="container">
