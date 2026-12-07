@@ -182,12 +182,42 @@
       const stop = create("li", "journey-stop");
       stop.style.setProperty("--stop-index", String(index + 1));
       const card = create("article", "journey-card");
+      const sourceUrl = safeHref(item.bilibiliUrl);
+      if (item.cover && safeHref(item.cover)) {
+        const cover = create(sourceUrl ? "a" : "div", "journey-cover");
+        if (sourceUrl) {
+          cover.href = sourceUrl;
+          cover.target = "_blank";
+          cover.rel = "noopener noreferrer";
+        }
+        const image = document.createElement("img");
+        image.src = safeHref(item.cover);
+        image.alt = item.title;
+        image.loading = "lazy";
+        image.decoding = "async";
+        cover.append(image);
+        const play = create("span", "bili-play");
+        play.setAttribute("aria-hidden", "true");
+        cover.append(play);
+        if (item.duration) {
+          cover.append(create("span", "bili-duration", item.duration));
+        }
+        card.append(cover);
+      }
       const kind = create("p", "item-kind", item.kind === "collection" ? "公开收藏" : "学习路线");
       const heading = create("h2", "journey-title");
       const link = create("a", "", item.title);
-      link.href = detailHref("journeys", item);
+      if (sourceUrl) {
+        link.href = sourceUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      } else {
+        link.href = detailHref("journeys", item);
+      }
       heading.append(link);
-      card.append(kind, heading);
+      card.append(kind);
+      if (item.upName) card.append(create("p", "journey-up", `UP ${item.upName}`));
+      card.append(heading);
       if (item.summary) card.append(create("p", "journey-summary", item.summary));
       appendTags(card, item);
       card.append(metaLine(item));

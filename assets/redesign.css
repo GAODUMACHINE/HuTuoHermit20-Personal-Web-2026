@@ -1634,6 +1634,28 @@ body.home-page .home-main {
   height: 100%;
   padding: 1.25rem;
   background: #fff;
+  overflow: hidden;
+}
+
+.journey-cover {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  margin: -1.25rem -1.25rem 1rem;
+  aspect-ratio: 16 / 9;
+  background: #173f42;
+}
+
+.journey-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.journey-up {
+  margin: 0.4rem 0 0;
+  color: #526660;
+  font-size: 0.8rem;
 }
 
 .journey-title {
