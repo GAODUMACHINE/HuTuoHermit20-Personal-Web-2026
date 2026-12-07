@@ -24,8 +24,8 @@
     return node;
   };
 
-  const construction = () => {
-    const box = create("div", "construction");
+  const construction = (layout = "") => {
+    const box = create("div", `construction${layout ? ` construction-${layout}` : ""}`);
     box.append(
       create("p", "construction-zh", "建设中"),
       create("p", "construction-en", "Under construction")
@@ -116,32 +116,71 @@
   }
 
   function renderOpenSource(items, host) {
-    const list = create("ul", "source-list");
+    const list = create("div", "zhihu-feed");
     items.forEach((item) => {
-      const row = create("li", "source-row");
-      const heading = create("h2", "source-title");
+      const row = create("article", "zhihu-card");
+      const head = create("header", "zhihu-head");
+      const heading = create("h2", "zhihu-title");
       const repoUrl = safeHref(item.repoUrl);
       if (repoUrl) {
         const link = create("a", "", item.title);
         link.href = repoUrl;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
+        link.addEventListener("click", () => trackViewOnly("opensource", item));
         heading.append(link);
       } else {
         heading.textContent = item.title;
       }
-      row.append(heading);
-      if (item.summary) row.append(create("p", "source-summary", item.summary));
+      head.append(heading);
+      row.append(head);
+      if (item.summary) row.append(create("p", "zhihu-summary", item.summary));
       appendTags(row, item);
-      row.append(metaLine(item));
+      const foot = create("footer", "zhihu-foot");
+      foot.append(metaLine(item));
+      if (repoUrl) {
+        const open = create("a", "zhihu-open", "查看项目");
+        open.href = repoUrl;
+        open.target = "_blank";
+        open.rel = "noopener noreferrer";
+        foot.append(open);
+      }
+      row.append(foot);
       list.append(row);
     });
     host.replaceChildren(list);
   }
 
-  function renderJourneys(items, host) {
-    const grid = create("div", "journey-grid");
+  function renderZhihuFeed(items, host) {
+    const list = create("div", "zhihu-feed");
     items.forEach((item) => {
+      const card = create("article", "zhihu-card");
+      const heading = create("h2", "zhihu-title");
+      const link = create("a", "", item.title);
+      link.href = detailHref("tech-guides", item);
+      heading.append(link);
+      card.append(heading);
+      if (item.summary) card.append(create("p", "zhihu-summary", item.summary));
+      appendTags(card, item);
+      const foot = create("footer", "zhihu-foot");
+      foot.append(metaLine(item));
+      const read = create("a", "zhihu-open", "阅读全文");
+      read.href = detailHref("tech-guides", item);
+      foot.append(read);
+      card.append(foot);
+      list.append(card);
+    });
+    host.replaceChildren(list);
+  }
+
+  function renderJourneys(items, host) {
+    const ordered = [...items].sort(
+      (a, b) => new Date(a.publishedAt) - new Date(b.publishedAt)
+    );
+    const track = create("ol", "journey-vine");
+    ordered.forEach((item, index) => {
+      const stop = create("li", "journey-stop");
+      stop.style.setProperty("--stop-index", String(index + 1));
       const card = create("article", "journey-card");
       const kind = create("p", "item-kind", item.kind === "collection" ? "公开收藏" : "学习路线");
       const heading = create("h2", "journey-title");
@@ -152,35 +191,49 @@
       if (item.summary) card.append(create("p", "journey-summary", item.summary));
       appendTags(card, item);
       card.append(metaLine(item));
-      grid.append(card);
+      appendKnowledgePoints(card, item, "journey");
+      stop.append(card);
+      track.append(stop);
     });
-    host.replaceChildren(grid);
+    const scroller = create("div", "vine-scroll");
+    scroller.append(track);
+    const frame = create("div", "vine-frame");
+    frame.append(scroller);
+    host.replaceChildren(frame);
   }
 
   function renderConstitution(items, host) {
     const ordered = [...items].sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
     const latest = ordered[0];
     const wrap = create("div", "constitution-layout");
-    const current = create("article", "constitution-current");
-    current.append(create("h2", "constitution-title", latest.title));
-    if (latest.explanation) current.append(create("p", "constitution-explanation", latest.explanation));
-    appendTags(current, latest);
-    current.append(metaLine(latest));
+    const current = create("article", "qq-message qq-message-current");
+    const currentAvatar = create("span", "qq-avatar", "宪");
+    currentAvatar.setAttribute("aria-hidden", "true");
+    const currentBubble = create("div", "qq-bubble");
+    currentBubble.append(create("h2", "constitution-title", latest.title));
+    if (latest.explanation) currentBubble.append(create("p", "constitution-explanation", latest.explanation));
+    appendTags(currentBubble, latest);
+    currentBubble.append(metaLine(latest));
+    current.append(currentAvatar, currentBubble);
     wrap.append(current);
 
     if (ordered.length > 1) {
       const archive = create("section", "constitution-archive");
-      archive.append(create("h2", "", "往期宪法"));
+      archive.append(create("h2", "qq-archive-title", "往期留言"));
       const list = create("ol", "constitution-list");
       ordered.slice(1).forEach((item) => {
-        const row = create("li");
+        const row = create("li", "qq-message");
+        const avatar = create("span", "qq-avatar", "宪");
+        avatar.setAttribute("aria-hidden", "true");
+        const bubble = create("div", "qq-bubble");
         const heading = create("h3");
         const link = create("a", "", item.title);
         link.href = detailHref("constitution", item);
         heading.append(link);
-        row.append(heading);
-        if (item.explanation) row.append(create("p", "", item.explanation));
-        row.append(metaLine(item));
+        bubble.append(heading);
+        if (item.explanation) bubble.append(create("p", "", item.explanation));
+        bubble.append(metaLine(item));
+        row.append(avatar, bubble);
         list.append(row);
       });
       archive.append(list);
@@ -190,6 +243,7 @@
   }
 
   function openAchievement(item) {
+    trackViewOnly("achievements", item);
     const dialog = document.querySelector("[data-content-dialog]");
     if (!dialog) return;
     const title = dialog.querySelector("[data-content-dialog-title]");
@@ -206,33 +260,7 @@
   }
 
   function renderAchievements(items, host) {
-    const grid = create("div", "achievement-grid");
-    items.forEach((item) => {
-      const card = create("article", "achievement-card");
-      const cover = create("button", "achievement-open");
-      cover.type = "button";
-      cover.setAttribute("aria-label", `查看${item.title}的完整内容`);
-      const media = Array.isArray(item.media) ? item.media.find((entry) => entry.type === "image") : null;
-      if (media && safeHref(media.src)) {
-        const image = document.createElement("img");
-        image.src = safeHref(media.src);
-        image.alt = media.alt || item.title;
-        image.loading = "lazy";
-        cover.append(image);
-      } else {
-        cover.append(create("span", "achievement-monogram", "HTH20"));
-      }
-      const copy = create("span", "achievement-copy");
-      copy.append(
-        create("strong", "", item.title),
-        create("span", "", item.summary || item.role || "")
-      );
-      cover.append(copy);
-      cover.addEventListener("click", () => openAchievement(item));
-      card.append(cover, metaLine(item));
-      grid.append(card);
-    });
-    host.replaceChildren(grid);
+    renderBilibili(items, host, true);
   }
 
   function renderTimeline(items, host) {
@@ -243,19 +271,125 @@
       node.append(create("h2", "timeline-title", item.title));
       if (item.summary) node.append(create("p", "", item.summary));
       appendBody(node, item);
+      appendKnowledgePoints(node, item, "timeline");
       node.append(metaLine(item));
       vine.append(node);
     });
     host.replaceChildren(vine);
   }
 
+  function mediaPreview(item) {
+    const media = Array.isArray(item.media) ? item.media : [];
+    const image = media.find((entry) => entry.type === "image" && safeHref(entry.src));
+    if (image) return { src: safeHref(image.src), alt: image.alt || item.title, type: "image" };
+    const video = media.find((entry) => entry.type === "video");
+    if (video?.poster && safeHref(video.poster)) {
+      return { src: safeHref(video.poster), alt: item.title, type: "video" };
+    }
+    return null;
+  }
+
+  function renderBilibili(items, host, modal = false) {
+    const grid = create("div", "bili-feed");
+    items.forEach((item, index) => {
+      const card = create("article", `bili-card${index === 0 ? " is-featured" : ""}`);
+      const cover = create(modal ? "button" : "a", "bili-cover");
+      if (modal) {
+        cover.type = "button";
+        cover.setAttribute("aria-label", `查看${item.title}`);
+        cover.addEventListener("click", () => openAchievement(item));
+      } else {
+        cover.href = detailHref("research-daily", item);
+      }
+      const preview = mediaPreview(item);
+      if (preview) {
+        const image = document.createElement("img");
+        image.src = preview.src;
+        image.alt = preview.alt;
+        image.loading = index === 0 ? "eager" : "lazy";
+        image.decoding = "async";
+        cover.append(image);
+      } else {
+        cover.append(create("span", "bili-cover-fallback", "HTH20"));
+      }
+      const play = create("span", "bili-play");
+      play.setAttribute("aria-hidden", "true");
+      cover.append(play);
+
+      const body = create("div", "bili-copy");
+      const heading = create("h2", "bili-title");
+      if (modal) {
+        heading.textContent = item.title;
+      } else {
+        const titleLink = create("a", "", item.title);
+        titleLink.href = detailHref("research-daily", item);
+        heading.append(titleLink);
+      }
+      body.append(heading);
+      if (item.summary) body.append(create("p", "bili-summary", item.summary));
+      const meta = create("div", "bili-meta");
+      meta.append(
+        create("span", "bili-author", "滹沱隐士"),
+        create("span", "", formatBeijingTime(item.publishedAt))
+      );
+      body.append(meta);
+      appendTags(body, item);
+      card.append(cover, body);
+      grid.append(card);
+    });
+    host.replaceChildren(grid);
+  }
+
+  function appendKnowledgePoints(host, item, variant) {
+    if (!Array.isArray(item.knowledgePoints) || !item.knowledgePoints.length) return;
+    const section = create("section", `${variant}-knowledge`);
+    section.append(create("h3", `${variant}-knowledge-title`, "知识点"));
+    const list = create("ol", `${variant}-knowledge-list`);
+    item.knowledgePoints.forEach((point) => {
+      const entry = create("li", `${variant}-knowledge-item`);
+      entry.append(create("h4", "", point.title));
+      if (point.summary) entry.append(create("p", "", point.summary));
+      if (Array.isArray(point.links) && point.links.length) {
+        const next = create("div", `${variant}-knowledge-next`);
+        next.append(create("span", "knowledge-next-label", "后继"));
+        point.links.forEach((link) => {
+          const href = safeHref(link.url);
+          if (!href) return;
+          const anchor = create("a", "knowledge-next-link", link.label || link.url);
+          anchor.href = href;
+          anchor.target = "_blank";
+          anchor.rel = "noopener noreferrer";
+          next.append(anchor);
+        });
+        if (next.querySelector("a")) entry.append(next);
+      }
+      list.append(entry);
+    });
+    section.append(list);
+    host.append(section);
+  }
+
   function renderBoard(host, board, items) {
+    const layouts = {
+      "research-daily": "bilibili",
+      achievements: "bilibili",
+      opensource: "zhihu",
+      "tech-guides": "zhihu",
+      journeys: "vine-horizontal",
+      constitution: "message-board",
+      timeline: "vine-vertical",
+      essays: "essay-feed"
+    };
+    const layout = layouts[board] || "essay-feed";
+    host.dataset.layout = layout;
     const publicItems = items.filter((item) => item.visibility !== "private");
     if (!publicItems.length) {
-      host.replaceChildren(construction());
+      host.replaceChildren(construction(layout));
       return;
     }
     if (board === "opensource") return renderOpenSource(publicItems, host);
+    if (board === "tech-guides") return renderZhihuFeed(publicItems, host);
+    if (board === "research-daily") return renderBilibili(publicItems, host);
     if (board === "journeys") return renderJourneys(publicItems, host);
     if (board === "constitution") return renderConstitution(publicItems, host);
     if (board === "achievements") return renderAchievements(publicItems, host);
@@ -367,6 +501,15 @@
       flush();
     });
     window.setInterval(flush, 30000);
+  }
+
+  function trackViewOnly(board, item) {
+    fetch("/api/public/metrics/view", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ board, id: item.id }),
+      keepalive: true
+    }).catch(() => {});
   }
 
   const loadContent = async () => {
