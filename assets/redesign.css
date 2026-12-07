@@ -1841,3 +1841,165 @@ body.home-page .home-main {
     grid-column: auto;
   }
 }
+
+.journey-vines {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.journey-vine-article {
+  min-width: 0;
+  overflow: hidden;
+  padding: clamp(1.1rem, 2.6vw, 1.75rem);
+  background: #fff;
+}
+
+.journey-article-head {
+  display: grid;
+  grid-template-columns: minmax(15rem, 0.82fr) minmax(0, 1.35fr);
+  align-items: start;
+  gap: clamp(1.1rem, 2.5vw, 2rem);
+}
+
+.journey-article-head > :only-child {
+  grid-column: 1 / -1;
+}
+
+.journey-article-head .journey-cover {
+  margin: 0;
+  border-radius: 0.45rem;
+}
+
+.journey-article-copy {
+  min-width: 0;
+}
+
+.journey-article-copy .journey-title {
+  max-width: 24ch;
+}
+
+.journey-article-copy .journey-summary {
+  max-width: 58ch;
+}
+
+.journey-node-scroll {
+  overflow-x: auto;
+  margin-top: 1.2rem;
+  scrollbar-color: #8aa297 transparent;
+  scroll-snap-type: x proximity;
+}
+
+.journey-node-track {
+  position: relative;
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  gap: 1rem;
+  margin: 0;
+  padding: 3rem 0.4rem 0.6rem;
+  align-items: flex-start;
+  list-style: none;
+}
+
+.journey-node-track::before {
+  position: absolute;
+  top: 1.15rem;
+  right: 0.5rem;
+  left: 0.5rem;
+  height: 2rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 32' preserveAspectRatio='none'%3E%3Cpath d='M0 17 C35 2 65 30 100 16 S165 3 200 17 S250 29 280 13' fill='none' stroke='%237d9b8a' stroke-width='2'/%3E%3C/svg%3E") 0 0 / 280px 100% repeat-x;
+  content: "";
+}
+
+.journey-node {
+  position: relative;
+  flex: 0 0 14rem;
+  scroll-snap-align: start;
+}
+
+.journey-node::before {
+  position: absolute;
+  top: -2.45rem;
+  left: 1.4rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 0.2rem solid #e6efe9;
+  border-radius: 50%;
+  background: #276f67;
+  content: "";
+}
+
+.journey-node::after {
+  position: absolute;
+  top: -1.65rem;
+  left: 1.95rem;
+  width: 0.95rem;
+  height: 0.4rem;
+  border-radius: 100% 0 100% 0;
+  background: #93ad9c;
+  content: "";
+  transform: rotate(-30deg);
+}
+
+.journey-node-card {
+  min-height: 0;
+  height: auto;
+  padding: 1rem;
+  background: #eff6f1;
+}
+
+.journey-node-index {
+  display: grid;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-bottom: 0.55rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #277d80;
+  color: #fff;
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.journey-node-card h3 {
+  margin: 0;
+  color: #1f342e;
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.journey-node-card p {
+  margin: 0.35rem 0 0;
+  color: #5b6d66;
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.journey-node-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28rem 0.7rem;
+  margin-top: 0.65rem;
+}
+
+.journey-node-links a {
+  color: #176d70;
+  font-size: 0.76rem;
+  text-decoration: none;
+}
+
+.journey-node-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+@media (max-width: 760px) {
+  .journey-article-head {
+    grid-template-columns: 1fr;
+  }
+
+  .journey-node {
+    flex-basis: 13rem;
+  }
+}

@@ -175,13 +175,12 @@
 
   function renderJourneys(items, host) {
     const ordered = [...items].sort(
-      (a, b) => new Date(a.publishedAt) - new Date(b.publishedAt)
+      (a, b) => new Date(b.publishedAt) - new Date(a.publishedAt)
     );
-    const track = create("ol", "journey-vine");
-    ordered.forEach((item, index) => {
-      const stop = create("li", "journey-stop");
-      stop.style.setProperty("--stop-index", String(index + 1));
-      const card = create("article", "journey-card");
+    const vines = create("div", "journey-vines");
+    ordered.forEach((item) => {
+      const section = create("section", "journey-vine-article");
+      const head = create("header", "journey-article-head");
       const sourceUrl = safeHref(item.bilibiliUrl);
       if (item.cover && safeHref(item.cover)) {
         const cover = create(sourceUrl ? "a" : "div", "journey-cover");
@@ -202,8 +201,9 @@
         if (item.duration) {
           cover.append(create("span", "bili-duration", item.duration));
         }
-        card.append(cover);
+        head.append(cover);
       }
+      const copy = create("div", "journey-article-copy");
       const kind = create("p", "item-kind", item.kind === "collection" ? "公开收藏" : "学习路线");
       const heading = create("h2", "journey-title");
       const link = create("a", "", item.title);
@@ -215,21 +215,53 @@
         link.href = detailHref("journeys", item);
       }
       heading.append(link);
-      card.append(kind);
-      if (item.upName) card.append(create("p", "journey-up", `UP ${item.upName}`));
-      card.append(heading);
-      if (item.summary) card.append(create("p", "journey-summary", item.summary));
-      appendTags(card, item);
-      card.append(metaLine(item));
-      appendKnowledgePoints(card, item, "journey");
-      stop.append(card);
-      track.append(stop);
+      copy.append(kind);
+      if (item.upName) copy.append(create("p", "journey-up", `UP ${item.upName}`));
+      copy.append(heading);
+      if (item.summary) copy.append(create("p", "journey-summary", item.summary));
+      appendTags(copy, item);
+      copy.append(metaLine(item));
+      head.append(copy);
+      section.append(head);
+
+      const nodes = Array.isArray(item.nodes)
+        ? item.nodes
+        : Array.isArray(item.knowledgePoints)
+          ? item.knowledgePoints
+          : [];
+      if (nodes.length) {
+        const scroll = create("div", "journey-node-scroll");
+        const track = create("ol", "journey-node-track");
+        nodes.forEach((node, nodeIndex) => {
+          const wrapper = create("li", "journey-node");
+          const nodeCard = create("article", "journey-node-card");
+          nodeCard.append(
+            create("span", "journey-node-index", String(nodeIndex + 1)),
+            create("h3", "", node.title)
+          );
+          if (node.summary) nodeCard.append(create("p", "", node.summary));
+          if (Array.isArray(node.links) && node.links.length) {
+            const links = create("div", "journey-node-links");
+            node.links.forEach((entry) => {
+              const href = safeHref(entry.url);
+              if (!href) return;
+              const anchor = create("a", "", entry.label || entry.url);
+              anchor.href = href;
+              anchor.target = "_blank";
+              anchor.rel = "noopener noreferrer";
+              links.append(anchor);
+            });
+            if (links.childElementCount) nodeCard.append(links);
+          }
+          wrapper.append(nodeCard);
+          track.append(wrapper);
+        });
+        scroll.append(track);
+        section.append(scroll);
+      }
+      vines.append(section);
     });
-    const scroller = create("div", "vine-scroll");
-    scroller.append(track);
-    const frame = create("div", "vine-frame");
-    frame.append(scroller);
-    host.replaceChildren(frame);
+    host.replaceChildren(vines);
   }
 
   function renderConstitution(items, host) {
