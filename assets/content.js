@@ -279,6 +279,9 @@
   }
 
   function mediaPreview(item) {
+    if (item.cover && safeHref(item.cover)) {
+      return { src: safeHref(item.cover), alt: item.title, type: "image" };
+    }
     const media = Array.isArray(item.media) ? item.media : [];
     const image = media.find((entry) => entry.type === "image" && safeHref(entry.src));
     if (image) return { src: safeHref(image.src), alt: image.alt || item.title, type: "image" };
@@ -315,6 +318,9 @@
       const play = create("span", "bili-play");
       play.setAttribute("aria-hidden", "true");
       cover.append(play);
+      if (item.duration) {
+        cover.append(create("span", "bili-duration", item.duration));
+      }
 
       const body = create("div", "bili-copy");
       const heading = create("h2", "bili-title");

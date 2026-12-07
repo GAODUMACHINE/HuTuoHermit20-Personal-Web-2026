@@ -1326,12 +1326,24 @@ body.home-page .home-main {
 
 .bili-play {
   position: absolute;
-  right: 0.7rem;
+  left: 0.7rem;
   bottom: 0.65rem;
   width: 1.6rem;
   height: 1.15rem;
   border-radius: 0.18rem;
   background: rgba(18, 34, 32, 0.76);
+}
+
+.bili-duration {
+  position: absolute;
+  right: 0.7rem;
+  bottom: 0.65rem;
+  padding: 0.13rem 0.35rem;
+  border-radius: 0.18rem;
+  background: rgba(18, 34, 32, 0.82);
+  color: #fff;
+  font-size: 0.72rem;
+  line-height: 1.25;
 }
 
 .bili-play::after {
