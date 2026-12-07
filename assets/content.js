@@ -181,42 +181,10 @@
     ordered.forEach((item) => {
       const section = create("section", "journey-vine-article");
       const head = create("header", "journey-article-head");
-      const sourceUrl = safeHref(item.bilibiliUrl);
-      if (item.cover && safeHref(item.cover)) {
-        const cover = create(sourceUrl ? "a" : "div", "journey-cover");
-        if (sourceUrl) {
-          cover.href = sourceUrl;
-          cover.target = "_blank";
-          cover.rel = "noopener noreferrer";
-        }
-        const image = document.createElement("img");
-        image.src = safeHref(item.cover);
-        image.alt = item.title;
-        image.loading = "lazy";
-        image.decoding = "async";
-        cover.append(image);
-        const play = create("span", "bili-play");
-        play.setAttribute("aria-hidden", "true");
-        cover.append(play);
-        if (item.duration) {
-          cover.append(create("span", "bili-duration", item.duration));
-        }
-        head.append(cover);
-      }
       const copy = create("div", "journey-article-copy");
       const kind = create("p", "item-kind", item.kind === "collection" ? "公开收藏" : "学习路线");
-      const heading = create("h2", "journey-title");
-      const link = create("a", "", item.title);
-      if (sourceUrl) {
-        link.href = sourceUrl;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-      } else {
-        link.href = detailHref("journeys", item);
-      }
-      heading.append(link);
+      const heading = create("h2", "journey-title", item.title);
       copy.append(kind);
-      if (item.upName) copy.append(create("p", "journey-up", `UP ${item.upName}`));
       copy.append(heading);
       if (item.summary) copy.append(create("p", "journey-summary", item.summary));
       appendTags(copy, item);
@@ -235,11 +203,46 @@
         nodes.forEach((node, nodeIndex) => {
           const wrapper = create("li", "journey-node");
           const nodeCard = create("article", "journey-node-card");
-          nodeCard.append(
-            create("span", "journey-node-index", String(nodeIndex + 1)),
-            create("h3", "", node.title)
-          );
-          if (node.summary) nodeCard.append(create("p", "", node.summary));
+          const sourceUrl = safeHref(node.bilibiliUrl);
+          if (node.cover && safeHref(node.cover)) {
+            const cover = create(sourceUrl ? "a" : "div", "journey-node-cover");
+            if (sourceUrl) {
+              cover.href = sourceUrl;
+              cover.target = "_blank";
+              cover.rel = "noopener noreferrer";
+            }
+            const image = document.createElement("img");
+            image.src = safeHref(node.cover);
+            image.alt = node.title;
+            image.loading = "lazy";
+            image.decoding = "async";
+            cover.append(image);
+            const play = create("span", "bili-play");
+            play.setAttribute("aria-hidden", "true");
+            cover.append(play);
+            if (node.duration) {
+              cover.append(create("span", "bili-duration", node.duration));
+            }
+            nodeCard.append(cover);
+          }
+          const copy = create("div", "journey-node-copy");
+          copy.append(create("span", "journey-node-index", String(nodeIndex + 1)));
+          const heading = create("h3");
+          if (sourceUrl) {
+            const anchor = create("a", "", node.title);
+            anchor.href = sourceUrl;
+            anchor.target = "_blank";
+            anchor.rel = "noopener noreferrer";
+            heading.append(anchor);
+          } else {
+            heading.textContent = node.title;
+          }
+          copy.append(heading);
+          const details = [];
+          if (node.upName) details.push(`UP ${node.upName}`);
+          if (node.publishedAt) details.push(formatBeijingTime(node.publishedAt));
+          if (details.length) copy.append(create("p", "journey-node-meta", details.join(" · ")));
+          if (node.summary) copy.append(create("p", "", node.summary));
           if (Array.isArray(node.links) && node.links.length) {
             const links = create("div", "journey-node-links");
             node.links.forEach((entry) => {
@@ -251,8 +254,9 @@
               anchor.rel = "noopener noreferrer";
               links.append(anchor);
             });
-            if (links.childElementCount) nodeCard.append(links);
+            if (links.childElementCount) copy.append(links);
           }
+          nodeCard.append(copy);
           wrapper.append(nodeCard);
           track.append(wrapper);
         });
